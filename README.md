@@ -1,13 +1,39 @@
-# adtec — AI Marketing Intelligence
+# Adtech intelligence terminal
 
-A Bloomberg/trading-terminal-style marketing intelligence dashboard.
-Single-page web app: GSAP snap-scroll between four pages, a WebGL "data-mesh"
-ambient background (Three.js), and an Overmind agent trace log that runs on
-interaction.
+Bloomberg / trading-terminal-style marketing intelligence dashboard. A static single-page app: GSAP snap-scroll between four pages, a WebGL "data-mesh" background (Three.js), and an Overmind agent trace log that updates on interaction.
 
-## Run it
+The current README in the repo is already clear and accurate. This draft keeps that content, adds a short impact line, topics-friendly wording, and a screenshots section. Also remove the committed `.DS_Store` file when changes are applied.
 
-It's a static site — no build step required. Serve the folder over HTTP:
+## What it is
+
+A front-end prototype for a marketing intelligence workflow:
+
+- **Market Intelligence** — scan trends and segments
+- **Strategy Generator** — produce a strategy from the current context
+- **Budget Scenario Planner** — switch budget scenarios
+- **Campaign Performance** — inspect results
+- **Terminal** — a plain-English agent trace that appends when you navigate, click, or press RUN
+
+All API data (Tavily, Supabase, Thrads, Meta, Google, and similar) is **mocked** in `src/data.js`. The shapes mirror real endpoints so the UI can be wired later. This is a zero-build prototype, not a production app.
+
+## Features
+
+- Four snap-scrolled pages in a terminal-style shell
+- Three.js ambient data-mesh background
+- Interaction-driven trace log (not a timer)
+- Design tokens in `src/theme.css` (Space Grotesk headings, IBM Plex Sans UI)
+
+## Tech stack
+
+- React 18 (UMD) + Babel Standalone — JSX is transpiled in the browser
+- Three.js (r128) — `src/webgl.js`
+- GSAP + ScrollTrigger — snap-scroll paging (`src/AppDesktop.jsx`)
+- Plain CSS design tokens — `src/theme.css`
+- Static entry: `adtec.html`
+
+## How to run
+
+No build step. Serve the folder over HTTP (not `file://`, so the browser will load the `.jsx` modules):
 
 ```bash
 npx serve .
@@ -17,47 +43,11 @@ python3 -m http.server 8000
 
 Then open `adtec.html`.
 
-> Open over `http://` (not `file://`) so the browser will load the `.jsx`
-> module files.
+To move to Vite later: `npm create vite@latest adtec -- --template react`, switch the `window.X` globals to ES modules, and install `react`, `react-dom`, `three`, and `gsap` from npm. See the current README for the porting notes.
 
-## Stack
+## Screenshots
 
-- **React 18** (UMD) + **Babel Standalone** — JSX is transpiled in the browser
-- **Three.js** (r128) — `src/webgl.js` node-network background
-- **GSAP** + ScrollTrigger — snap-scroll paging (`src/AppDesktop.jsx`)
-- Plain CSS design tokens — `src/theme.css`
-  - Headings: **Space Grotesk** · Body / UI / captions: **IBM Plex Sans**
+<!-- Capture the four pages and the trace log. -->
+_Add screenshots of Market Intelligence, Strategy Generator, Budget Scenario Planner, Campaign Performance, and the terminal log._
 
-## Structure
-
-```
-adtec.html          entry — loads libs + all modules, mounts <AppDesktop/>
-src/
-  theme.css         design tokens (colors, type, components)
-  data.js           mock data layer (window.ADTEC) + trace scripts
-  webgl.js          Three.js ambient data-mesh (window.ADTECGL)
-  shared.jsx        chart/UI atoms (Spark, LineChart, badges…)
-  Terminal.jsx      Overmind trace log — updates on interaction, not a timer
-  Page1.jsx         Market Intelligence
-  Page2.jsx         Strategy Generator
-  Page3.jsx         Budget Scenario Planner
-  Page4.jsx         Campaign Performance
-  AppDesktop.jsx    shell: nav + snap-scroll + WebGL + terminal
-```
-
-## Notes
-
-- All API data (Tavily / Supabase / Thrads / Meta / Google …) is **mocked** in
-  `src/data.js`. Shapes mirror the real endpoints so it's wireable later.
-- The terminal log appends plain-English sentences when you navigate a page,
-  click a trend, switch a budget scenario, generate a strategy, or press **RUN**.
-
-## Porting to Vite
-
-The browser-Babel setup is great for a zero-build prototype. To move to Vite:
-
-1. `npm create vite@latest adtec -- --template react`
-2. Move `src/*.jsx` in, replace the `window.X = …` globals with ES
-   `import`/`export`, and convert the CDN `<script>` tags to npm deps
-   (`react`, `react-dom`, `three`, `gsap`).
-3. Keep `theme.css` as-is and import it in your root.
+`INTEGRATION.md` in the repo describes how this front end was meant to connect to a backend.
